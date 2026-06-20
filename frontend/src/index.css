@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090c;
+  --color-surface: #0c1016;
+  --color-surface-2: #121925;
+  --color-line: #1b2330;
+  --color-line-soft: #141b25;
+  --color-bone: #e3e9ee;
+  --color-bone-dim: #ccd3db;
+  --color-muted: #a6b1bf;
+  --color-brass: #5fd08a;
+  --color-brass-soft: #8fe3b0;
+  --color-sage: #5fd08a;
+  --color-clay: #ef6f6c;
+
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(900px 480px at 50% -10%, rgba(232, 178, 74, 0.07), transparent 60%),
+    radial-gradient(800px 600px at 80% 6%, rgba(95, 208, 138, 0.1), transparent 60%),
+    radial-gradient(760px 560px at 10% 90%, rgba(120, 150, 255, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -260px 0 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.6px 2.6px at 18% 24%, #ffffff, transparent 62%),
+    radial-gradient(2.2px 2.2px at 72% 14%, #ffffff, transparent 62%),
+    radial-gradient(2.4px 2.4px at 44% 62%, #d7f3e2, transparent 62%),
+    radial-gradient(2px 2px at 88% 52%, #ffffff, transparent 62%),
+    radial-gradient(2.2px 2.2px at 9% 78%, #ffffff, transparent 62%),
+    radial-gradient(1.8px 1.8px at 60% 84%, #bdeccf, transparent 62%),
+    radial-gradient(1.8px 1.8px at 33% 8%, #ffffff, transparent 62%),
+    radial-gradient(2px 2px at 95% 80%, #ffffff, transparent 62%),
+    radial-gradient(1.6px 1.6px at 50% 38%, #ffffff, transparent 62%),
+    radial-gradient(1.6px 1.6px at 80% 32%, #ffffff, transparent 62%);
+  background-size: 320px 320px, 400px 400px, 280px 280px, 360px 360px, 240px 240px,
+    420px 420px, 300px 300px, 260px 260px, 340px 340px, 380px 380px;
+  background-repeat: repeat;
+  opacity: 0.9;
+  animation: star-drift 90s linear infinite;
+}
+
+@keyframes star-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(260px); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(232, 178, 74, 0.28);
+  color: var(--color-bone);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: #232c39;
+  border-radius: 999px;
+  border: 3px solid var(--color-bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes halo {
+  0% { transform: scale(1); opacity: 0.5; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+.animate-halo {
+  animation: halo 2.4s ease-out infinite;
+}
+
+.flow-line {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.22) 0 8px,
+    transparent 8px 16px
+  );
+  background-size: 16px 1px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+  animation: flow-dash 0.7s linear infinite;
+}
+@keyframes flow-dash {
+  to { background-position: 16px 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-soft,
+  .animate-blink,
+  .flow-line,
+  body::before {
+    animation: none;
+  }
+}
